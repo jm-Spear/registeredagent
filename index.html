@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Legal Fee Calculator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>LLC Cost Calculator</h2>
+
+<form method="POST">
+
+<label>Choose Plan</label>
+
+<select name="plan">
+    <option>Basic</option>
+    <option>Pro</option>
+    <option>Premium</option>
+</select>
+
+<label>State Filing Fee ($)</label>
+
+<input
+type="number"
+step="0.01"
+name="state_fee"
+required>
+
+<p>
+<input type="checkbox" name="agent">
+Registered Agent ($249)
+</p>
+
+<p>
+<input type="checkbox" name="ein">
+EIN ($79)
+</p>
+
+<button type="submit">
+Calculate
+</button>
+
+</form>
+
+{% if total is not none %}
+
+<h3>Total Cost: ${{ "%.2f"|format(total) }}</h3>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
